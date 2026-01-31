@@ -1,0 +1,315 @@
+labels:
+- name: task
+  color: 1f6feb
+  description: Implementation task
+- name: bootstrap
+  color: a371f7
+  description: Repo/CI scaffolding
+- name: core
+  color: 0e8a16
+  description: Core math + benchmarks
+- name: stability
+  color: fbca04
+  description: Controller stability + diagnostics
+- name: functional
+  color: d93f0b
+  description: Selection score family work
+- name: docs
+  color: 5319e7
+  description: Documentation & contribution workflow
+- name: proof
+  color: c5def5
+  description: Proof attempt
+- name: counterexample
+  color: b60205
+  description: Counterexample or failure mode
+issues:
+- title: 'T00: Repo bootstrap & CI basics'
+  body: '### Task ID
+
+    T00
+
+
+    ### Summary
+
+    Repo bootstrap & CI basics
+
+
+    ### Dependencies
+
+    None
+
+
+    ### Acceptance criteria
+
+    - [ ] Repo builds with pyproject.toml
+
+    - [ ] pytest -q passes
+
+    - [ ] csop --help works
+
+
+    ### Notes
+
+    Set up GitHub Actions for tests + lint (optional).
+
+    '
+  labels:
+  - bootstrap
+  - task
+- title: 'T01: Implement robust masking & KL novelty aggregation over states'
+  body: '### Task ID
+
+    T01
+
+
+    ### Summary
+
+    Implement robust masking & KL novelty aggregation over states
+
+
+    ### Dependencies
+
+    T00
+
+
+    ### Acceptance criteria
+
+    - [ ] Mask families support softban + top-k discouragement
+
+    - [ ] Novelty computed per-state and aggregated over distribution d(s)
+
+    - [ ] Unit tests for numerical stability
+
+
+    ### Notes
+
+
+    '
+  labels:
+  - core
+  - task
+- title: 'T02: Benchmark suite: toy MDPs v1'
+  body: '### Task ID
+
+    T02
+
+
+    ### Summary
+
+    Benchmark suite: toy MDPs v1
+
+
+    ### Dependencies
+
+    T01
+
+
+    ### Acceptance criteria
+
+    - [ ] Run produces runs/<timestamp>/summary.csv and config.json
+
+    - [ ] Summary includes utility, novelty, A, N, S
+
+    - [ ] Plot command works (matplotlib)
+
+
+    ### Notes
+
+
+    '
+  labels:
+  - core
+  - task
+- title: 'T03: Assembly proxy library (A(o))'
+  body: '### Task ID
+
+    T03
+
+
+    ### Summary
+
+    Assembly proxy library (A(o))
+
+
+    ### Dependencies
+
+    T02
+
+
+    ### Acceptance criteria
+
+    - [ ] Provide pluggable assembly proxies: plan_length, dag_depth, edit_distance_approx
+
+    - [ ] Documentation in docs/BENCHMARKS.md updated
+
+    - [ ] Tests for each proxy
+
+
+    ### Notes
+
+
+    '
+  labels:
+  - core
+  - task
+- title: 'T04: Repeatability proxy (N(o)) definitions & estimators'
+  body: '### Task ID
+
+    T04
+
+
+    ### Summary
+
+    Repeatability proxy (N(o)) definitions & estimators
+
+
+    ### Dependencies
+
+    T03
+
+
+    ### Acceptance criteria
+
+    - [ ] Define N(o) for discrete outputs via clustering / hashing
+
+    - [ ] Compute N(o) across seeds and store in summary
+
+    - [ ] Provide uncertainty/confidence intervals
+
+
+    ### Notes
+
+
+    '
+  labels:
+  - core
+  - task
+- title: 'T05: Goldilocks controller experiments & stability diagnostics'
+  body: '### Task ID
+
+    T05
+
+
+    ### Summary
+
+    Goldilocks controller experiments & stability diagnostics
+
+
+    ### Dependencies
+
+    T04
+
+
+    ### Acceptance criteria
+
+    - [ ] Controller target novelty band; record convergence stats
+
+    - [ ] Add plots: novelty over time, lambda over time
+
+    - [ ] Detect oscillation/divergence cases
+
+
+    ### Notes
+
+
+    '
+  labels:
+  - stability
+  - task
+- title: 'T06: Conjecture support tools: monotonicity checks + counterexample search'
+  body: '### Task ID
+
+    T06
+
+
+    ### Summary
+
+    Conjecture support tools: monotonicity checks + counterexample search
+
+
+    ### Dependencies
+
+    T05
+
+
+    ### Acceptance criteria
+
+    - [ ] Numerical monotonicity probe for Nbar(lambda) across lambda grid
+
+    - [ ] Automatic counterexample miner for C2/C3 failure cases
+
+    - [ ] Outputs saved under runs/
+
+
+    ### Notes
+
+
+    '
+  labels:
+  - stability
+  - task
+- title: 'T07: Selection score family API (Phi/Psi) + model comparison harness'
+  body: '### Task ID
+
+    T07
+
+
+    ### Summary
+
+    Selection score family API (Phi/Psi) + model comparison harness
+
+
+    ### Dependencies
+
+    T06
+
+
+    ### Acceptance criteria
+
+    - [ ] Allow multiple S variants via config
+
+    - [ ] Compute correlations with success/utility across suites
+
+    - [ ] Generate a ''leaderboard.csv'' of score variants
+
+
+    ### Notes
+
+
+    '
+  labels:
+  - functional
+  - task
+- title: 'T08: Docs polish + submission workflow for proofs/disproofs'
+  body: '### Task ID
+
+    T08
+
+
+    ### Summary
+
+    Docs polish + submission workflow for proofs/disproofs
+
+
+    ### Dependencies
+
+    T07
+
+
+    ### Acceptance criteria
+
+    - [ ] CONTRIBUTING.md describes proof/disproof submission format
+
+    - [ ] Issue templates for: proof attempt, counterexample, functional proposal
+
+    - [ ] README updated with contribution guide
+
+
+    ### Notes
+
+
+    '
+  labels:
+  - docs
+  - task

@@ -1,0 +1,26 @@
+name: Proof attempt
+description: Propose a proof or partial proof for a conjecture
+title: "[PROOF] C?"
+labels: ["proof"]
+body:
+  - type: input
+    id: conjecture
+    attributes:
+      label: Conjecture ID
+      placeholder: "C1, C2, ..."
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Statement
+      description: Restate the claim precisely and your assumptions
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: Proof sketch
+      description: Provide the key lemmas and structure
+    validations:
+      required: true

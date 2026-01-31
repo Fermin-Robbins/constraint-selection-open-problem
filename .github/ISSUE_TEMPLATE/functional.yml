@@ -1,0 +1,26 @@
+name: Functional proposal
+description: Propose a new S(o,C) or controller variant
+title: "[FUNCTIONAL] Proposal"
+labels: ["functional"]
+body:
+  - type: textarea
+    id: functional
+    attributes:
+      label: Definition
+      description: Provide the math definition and parameterization
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Rationale
+      description: Why this is better (theory or empirics)
+    validations:
+      required: true
+  - type: textarea
+    id: benchmarks
+    attributes:
+      label: Benchmark evidence
+      description: Link to runs/ artifacts or paste summary stats
+    validations:
+      required: false

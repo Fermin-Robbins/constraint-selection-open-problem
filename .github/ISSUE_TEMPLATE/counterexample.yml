@@ -1,0 +1,26 @@
+name: Counterexample
+description: Provide a counterexample or failure mode
+title: "[COUNTEREXAMPLE] C?"
+labels: ["counterexample"]
+body:
+  - type: input
+    id: conjecture
+    attributes:
+      label: Conjecture ID
+      placeholder: "C2, C3, ..."
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Counterexample
+      description: Provide definitions, parameters, and why it breaks the claim
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Commands / code snippet to reproduce
+    validations:
+      required: true

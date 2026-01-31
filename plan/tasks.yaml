@@ -1,0 +1,74 @@
+version: 0.1.0
+tasks:
+- id: T00
+  title: Repo bootstrap & CI basics
+  depends_on: []
+  acceptance:
+  - Repo builds with pyproject.toml
+  - pytest -q passes
+  - csop --help works
+  notes: Set up GitHub Actions for tests + lint (optional).
+- id: T01
+  title: Implement robust masking & KL novelty aggregation over states
+  depends_on:
+  - T00
+  acceptance:
+  - Mask families support softban + top-k discouragement
+  - Novelty computed per-state and aggregated over distribution d(s)
+  - Unit tests for numerical stability
+- id: T02
+  title: 'Benchmark suite: toy MDPs v1'
+  depends_on:
+  - T01
+  acceptance:
+  - Run produces runs/<timestamp>/summary.csv and config.json
+  - Summary includes utility, novelty, A, N, S
+  - Plot command works (matplotlib)
+- id: T03
+  title: Assembly proxy library (A(o))
+  depends_on:
+  - T02
+  acceptance:
+  - 'Provide pluggable assembly proxies: plan_length, dag_depth, edit_distance_approx'
+  - Documentation in docs/BENCHMARKS.md updated
+  - Tests for each proxy
+- id: T04
+  title: Repeatability proxy (N(o)) definitions & estimators
+  depends_on:
+  - T03
+  acceptance:
+  - Define N(o) for discrete outputs via clustering / hashing
+  - Compute N(o) across seeds and store in summary
+  - Provide uncertainty/confidence intervals
+- id: T05
+  title: Goldilocks controller experiments & stability diagnostics
+  depends_on:
+  - T04
+  acceptance:
+  - Controller target novelty band; record convergence stats
+  - 'Add plots: novelty over time, lambda over time'
+  - Detect oscillation/divergence cases
+- id: T06
+  title: 'Conjecture support tools: monotonicity checks + counterexample search'
+  depends_on:
+  - T05
+  acceptance:
+  - Numerical monotonicity probe for Nbar(lambda) across lambda grid
+  - Automatic counterexample miner for C2/C3 failure cases
+  - Outputs saved under runs/
+- id: T07
+  title: Selection score family API (Phi/Psi) + model comparison harness
+  depends_on:
+  - T06
+  acceptance:
+  - Allow multiple S variants via config
+  - Compute correlations with success/utility across suites
+  - Generate a 'leaderboard.csv' of score variants
+- id: T08
+  title: Docs polish + submission workflow for proofs/disproofs
+  depends_on:
+  - T07
+  acceptance:
+  - CONTRIBUTING.md describes proof/disproof submission format
+  - 'Issue templates for: proof attempt, counterexample, functional proposal'
+  - README updated with contribution guide
